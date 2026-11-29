@@ -1,0 +1,99 @@
+﻿<Window x:Class="Поиск_в_списке.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Поиск_в_списке"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Viewbox Stretch="Uniform" MaxWidth="1875" MaxHeight="1020">
+        <Grid Width="625" Height="340">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Label  Grid.Column="0" Content="What do you want to find?" VerticalAlignment="Center" Padding="20,0"/>
+            <TextBox Grid.Column="1" Name="StringSearch" TextChanged="TextSearching_Changing"/>
+            <ComboBox Grid.Column="2" Name="ComboBoxCategories" SelectionChanged="ComboBoxCategories_SelectionChanged" Padding="30,5"/>
+        </Grid>
+            <ListBox SelectionChanged="ListBoxProducts_SelectionChanged" Grid.Row = "1" x:Name="ListOfProducts" >
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Category}" Margin="8,0,8,0"/>
+                            <TextBlock Text="{Binding Name}" Margin="8,0,8,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Year}" Margin="8,0,8,0"/>
+                            <TextBlock Text="{Binding Author}" Margin="8,0,8,0"/>
+                              
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Rating}" Margin="8,0,8,0"/>
+                            <Button Content="Удалить" Margin="8,0,8,0" Click="ButtonDeleteProduct_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Название: " Width="100"/>
+                        <TextBox Name="TextBoxNameProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Автор: " Width="100"/>
+                        <TextBox Name="TextBoxAutorProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Рейтинг: " Width="100"/>
+                        <TextBox Name="TextBoxRaitingProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Год выпуска: " Width="100"/>
+                        <TextBox Name="TextBoxYearProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Категория: " Width="100"/>
+                        <ComboBox Name="ComboBoxCategoriesAdd" Width="150"/>
+                    </StackPanel>
+                    <Button Content="Добавить" Click="ButtonAddProduct_Click" Width="250" Height ="25"/>
+                </StackPanel>
+
+                <StackPanel Name ="UpdatingForm"  Orientation="Vertical" Visibility="Hidden" Margin="125 0 0 0" >
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Название: " Width="100"/>
+                        <TextBox Name="TextBoxUpdateNameProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Автор: " Width="100"/>
+                        <TextBox Name="TextBoxUpdateAutorProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Рейтинг: " Width="100"/>
+                        <TextBox Name="TextBoxUpdateRaitingProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Год выпуска: " Width="100"/>
+                        <TextBox Name="TextBoxUpdateYearProduct" Width="150"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal"  Width="250">
+                        <Label Content="Категория: " Width="100"/>
+                        <ComboBox Name="ComboBoxUpdateCategories" Width="150"/>
+                    </StackPanel>
+                    <Button Content="Изменить" Click="ButtonUpdateProduct_Click" Width="250" Height ="25"/>
+                </StackPanel>
+
+            </StackPanel>
+    </Grid>
+    </Viewbox>
+</Window>
